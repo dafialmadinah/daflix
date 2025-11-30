@@ -1,0 +1,46 @@
+/* Layout & background */
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.app-bg {
+  position: relative;
+  background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.06), transparent 28%),
+    radial-gradient(circle at 80% 0%, rgba(251, 113, 133, 0.16), transparent 35%),
+    linear-gradient(135deg, #0f172a 0%, #281148 40%, #1e1b4b 75%, #0b1020 100%);
+  overflow-x: hidden;
+}
+
+.app-bg::before,
+.app-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 30% 40%, rgba(139, 92, 246, 0.22), transparent 35%),
+    radial-gradient(circle at 80% 60%, rgba(236, 72, 153, 0.18), transparent 30%);
+  filter: blur(20px);
+  opacity: 0.9;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Reusable surfaces */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #c084fc, #f472b6, #fb7185);
+  -webkit-background-clip: text;
+  color: transparent;
+}
